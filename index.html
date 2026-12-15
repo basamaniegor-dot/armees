@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARMES | Alta Perfumería & Gestión</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Barra de Navegación -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="brand">
+                <span class="brand-name">ARMES</span>
+                <span class="brand-tagline">HAUTE PARFUMERIE</span>
+            </a>
+            <nav class="nav-links">
+                <a href="#catalogo" class="nav-link active" data-tab="catalogo">Catálogo</a>
+                <a href="#finanzas" class="nav-link" data-tab="finanzas">Panel de Ganancias</a>
+            </nav>
+            <div class="nav-actions">
+                <div class="revenue-badge" title="Ganancia Neta Acumulada">
+                    <span class="badge-label">Ganancia Total:</span>
+                    <span class="badge-value" id="header-net-profit">$0.00</span>
+                </div>
+                <button class="cart-btn" id="open-cart-btn" aria-label="Abrir carrito">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span class="cart-count" id="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-inner">
+            <p class="hero-eyebrow">COLECCIÓN EXCLUSIVA 2026</p>
+            <h1 class="hero-title">Esencias que dejan una huella imborrable</h1>
+            <p class="hero-subtitle">Fragancias de autor elaboradas con materias primas seleccionadas. Explora el catálogo o gestiona las ventas y ganancias en tiempo real.</p>
+            <div class="hero-cta">
+                <a href="#catalogo" class="btn btn-primary">Explorar Fragancias</a>
+                <a href="#finanzas" class="btn btn-outline">Ver Registro de Ganancias</a>
+            </div>
+        </div>
+    </section>
+
+    <main class="container main-content">
+        <!-- SECCIÓN 1: CATÁLOGO DE PERFUMES -->
+        <section id="catalogo" class="section-block">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Colección ARMES</h2>
+                    <p class="section-desc">Selecciona una fragancia para añadirla al carrito y registrar una venta.</p>
+                </div>
+                <div class="filter-bar">
+                    <select id="category-filter" class="select-control" aria-label="Filtrar por familia olfativa">
+                        <option value="all">Todas las familias</option>
+                        <option value="Amaderada">Amaderada</option>
+                        <option value="Oriental">Oriental</option>
+                        <option value="Floral">Floral</option>
+                        <option value="Cítrica">Cítrica</option>
+                    </select>
+                    <button class="btn btn-secondary btn-sm" id="open-new-product-modal">+ Nuevo Perfume</button>
+                </div>
+            </div>
+
+            <div class="product-grid" id="product-grid">
+                <!-- Renderizado dinámicamente por app.js -->
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: REGISTRO DE GANANCIAS TOTALES -->
+        <section id="finanzas" class="section-block finance-section">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Registro de Ganancias Totales</h2>
+                    <p class="section-desc">Control financiero automático almacenado localmente en tu navegador (LocalStorage).</p>
+                </div>
+                <div class="finance-actions">
+                    <button class="btn btn-outline btn-sm" id="export-csv-btn">Exportar CSV</button>
+                    <button class="btn btn-danger-outline btn-sm" id="reset-sales-btn">Reiniciar Historial</button>
+                </div>
+            </div>
+
+            <!-- Tarjetas KPI -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <span class="kpi-label">Ingresos Brutos Totales</span>
+                    <strong class="kpi-value" id="kpi-gross-revenue">$0.00</strong>
+                    <span class="kpi-meta">Facturación total de ventas</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-label">Costo de Mercancía</span>
+                    <strong class="kpi-value text-muted" id="kpi-total-cost">$0.00</strong>
+                    <span class="kpi-meta">Costo base de producción/compra</span>
+                </div>
+                <div class="kpi-card highlight">
+                    <span class="kpi-label">Ganancia Neta Total</span>
+                    <strong class="kpi-value text-gold" id="kpi-net-profit">$0.00</strong>
+                    <span class="kpi-meta" id="kpi-margin-rate">Margen promedio: 0%</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-label">Unidades Vendidas</span>
+                    <strong class="kpi-value" id="kpi-units-sold">0</strong>
+                    <span class="kpi-meta" id="kpi-orders-count">En 0 transacciones</span>
+                </div>
+            </div>
+
+            <!-- Gráfico de barras simple en CSS/JS + Tabla de transacciones -->
+            <div class="finance-dashboard-grid">
+                <div class="panel-card">
+                    <h3 class="panel-title">Rendimiento por Fragancia</h3>
+                    <div id="product-performance-chart" class="chart-list">
+                        <!-- Barras de ganancia por perfume -->
+                    </div>
+                </div>
+
+                <div class="panel-card">
+                    <div class="panel-header-inline">
+                        <h3 class="panel-title">Historial de Ventas</h3>
+                        <button class="btn btn-primary btn-xs" id="open-manual-sale-modal">+ Venta Directa</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="sales-table">
+                            <thead>
+                                <tr>
+                                    <th>Fecha / Hora</th>
+                                    <th>Detalle</th>
+                                    <th>Cant.</th>
+                                    <th>Ingreso</th>
+                                    <th>Ganancia</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="sales-table-body">
+                                <!-- Filas generadas dinámicamente -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="empty-state" id="empty-sales-msg">Aún no hay ventas registradas. Completa una compra en el catálogo o añade una venta directa.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Drawer Carrito de Compras -->
+    <div class="drawer-overlay" id="cart-overlay"></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-hidden="true">
+        <div class="drawer-header">
+            <h3>Tu Selección ARMES</h3>
+            <button class="close-btn" id="close-cart-btn" aria-label="Cerrar carrito">&times;</button>
+        </div>
+        <div class="drawer-body" id="cart-items-container">
+            <!-- Items del carrito -->
+        </div>
+        <div class="drawer-footer">
+            <div class="cart-summary-row">
+                <span>Subtotal (Ingreso)</span>
+                <strong id="cart-subtotal">$0.00</strong>
+            </div>
+            <div class="cart-summary-row profit-preview">
+                <span>Ganancia estimada de esta venta</span>
+                <span id="cart-estimated-profit">+$0.00</span>
+            </div>
+            <button class="btn btn-primary btn-block" id="checkout-btn" disabled>Confirmar Venta y Registrar Ganancia</button>
+        </div>
+    </aside>
+
+    <!-- Modal: Agregar Nuevo Perfume al Catálogo -->
+    <div class="modal-backdrop" id="product-modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Añadir Fragancia al Catálogo</h3>
+                <button class="close-btn" data-close-modal="product-modal">&times;</button>
+            </div>
+            <form id="new-product-form" class="modal-form">
+                <div class="form-group">
+                    <label for="prod-name">Nombre del Perfume</label>
+                    <input type="text" id="prod-name" required placeholder="Ej. Armes Oud Imperial">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="prod-family">Familia Olfativa</label>
+                        <select id="prod-family" required>
+                            <option value="Amaderada">Amaderada</option>
+                            <option value="Oriental">Oriental</option>
+                            <option value="Floral">Floral</option>
+                            <option value="Cítrica">Cítrica</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-volume">Volumen (ml)</label>
+                        <input type="number" id="prod-volume" value="100" min="10" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="prod-price">Precio de Venta ($)</label>
+                        <input type="number" id="prod-price" step="0.01" min="1" required placeholder="120.00">
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-cost">Costo Unitario ($)</label>
+                        <input type="number" id="prod-cost" step="0.01" min="0" required placeholder="45.00">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="prod-notes">Notas Principales</label>
+                    <input type="text" id="prod-notes" required placeholder="Bergamota, Sándalo, Ámbar gris">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Guardar Perfume</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Registrar Venta Directa / Rápida -->
+    <div class="modal-backdrop" id="manual-sale-modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Registrar Venta Manual</h3>
+                <button class="close-btn" data-close-modal="manual-sale-modal">&times;</button>
+            </div>
+            <form id="manual-sale-form" class="modal-form">
+                <div class="form-group">
+                    <label for="sale-product-select">Seleccionar Perfume</label>
+                    <select id="sale-product-select" required></select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="sale-qty">Cantidad</label>
+                        <input type="number" id="sale-qty" value="1" min="1" max="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="sale-customer">Cliente (Opcional)</label>
+                        <input type="text" id="sale-customer" placeholder="Mostrador / Cliente">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Registrar en Ganancias</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <p><strong>ARMES</strong> — Alta Perfumería. Listo para despliegue estático en GitHub Pages.</p>
+            <p class="footer-note">Los datos de catálogo y ganancias se guardan automáticamente en tu navegador.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
